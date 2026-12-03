@@ -32,6 +32,7 @@ use humhub\modules\helloasso\models\HelloassoItem;
 use humhub\modules\helloasso\models\HelloassoPayer;
 use humhub\modules\helpdesk\models\Tag;
 use humhub\modules\helpdesk\models\TicketNote;
+use humhub\modules\helpdesk\models\TicketReply;
 use humhub\modules\like\models\Like;
 use humhub\modules\lms\models\Announcement;
 use humhub\modules\lms\models\Course;
@@ -124,6 +125,7 @@ class MoveUserContentJob extends LongRunningActiveJob
         Course::class,
         Tag::class,
         TicketNote::class,
+        TicketReply::class,
         SmsVerification::class,
         SmsVerifyChallenge::class,
         SmsVerifySendLog::class,

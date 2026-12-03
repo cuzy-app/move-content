@@ -1,8 +1,10 @@
 Changelog
 =========
 
-2.4.2 (Unreleased)
+3.0.0 (Unreleased)
 ------------------
+- Enh: Compatibility with HumHub 1.20 (content cards in the administration, Tabler module icon); HumHub 1.19 is no longer supported (use the 2.x versions)
+- Enh: Moving the content of a user also moves the author of their helpdesk ticket replies
 - Fix: Reviewed French, German, Spanish, Portuguese, Brazilian Portuguese, Italian and Dutch translations (wrong meanings, HumHub terminology, consistent wording and form of address); Traditional Chinese is now actually in Traditional Chinese and Norwegian Nynorsk in Nynorsk (they were copies of Simplified Chinese and Bokmål)
 - Enh: Transferring a user's files and records (comments, likes, orders, …) to another user runs one update per table, instead of loading every file of the platform and updating the records one by one
 - Fix: Transferring a user's content failed with "Unknown column 'created_by'" when the SMS Verify module is installed (its verification table has no author column)

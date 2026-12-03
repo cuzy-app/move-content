@@ -2,8 +2,8 @@
 
 /**
  * Move content
- * @link [REDACTED:CUZY_SEO_SITE]
- * @license [REDACTED:CUZY_SEO_SITE]/cuzy-license
+ * @link https://www.cuzy.app
+ * @license https://www.cuzy.app/cuzy-license
  * @author [Marc FARRE](https://marc.fun)
  */
 

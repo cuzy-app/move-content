@@ -12,6 +12,7 @@ use humhub\widgets\form\ActiveForm;
 use humhub\components\View;
 use humhub\modules\user\models\Group;
 use humhub\widgets\bootstrap\Button;
+use humhub\widgets\ContentCard;
 use yii\helpers\ArrayHelper;
 
 /**
@@ -25,13 +26,11 @@ AdminMenu::markAsActive(['/admin/user']);
 $groupItems = ArrayHelper::map(Group::find()->where(['is_admin_group' => 0])->all(), 'id', 'name');
 ?>
 
-<div class="panel-body">
-    <h4><?= $title ?></h4>
-    <br>
+<?php ContentCard::begin(['title' => $title]) ?>
 
     <?php $form = ActiveForm::begin(); ?>
     <?= $form->field($model, 'sourceGroupId')->dropDownList($groupItems) ?>
     <?= $form->field($model, 'targetGroupId')->dropDownList($groupItems) ?>
     <?= Button::save()->submit() ?>
     <?php ActiveForm::end(); ?>
-</div>
+<?php ContentCard::end() ?>

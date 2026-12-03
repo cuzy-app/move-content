@@ -17,7 +17,7 @@ class Module extends \humhub\components\Module
     /**
      * @var string defines the icon
      */
-    public $icon = 'arrows-h';
+    public $icon = 'arrows-horizontal';
 
 
     /**

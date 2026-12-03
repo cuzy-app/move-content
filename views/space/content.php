@@ -11,6 +11,7 @@ use humhub\modules\space\widgets\SpacePickerField;
 use humhub\widgets\form\ActiveForm;
 use humhub\components\View;
 use humhub\widgets\bootstrap\Button;
+use humhub\widgets\ContentCard;
 
 /**
  * @var $this View
@@ -19,9 +20,7 @@ use humhub\widgets\bootstrap\Button;
  */
 ?>
 
-<div class="panel-body">
-    <h4><?= $title ?></h4>
-    <br>
+<?php ContentCard::begin(['title' => $title]) ?>
 
     <?php $form = ActiveForm::begin(); ?>
     <?= SpacePickerField::widget([
@@ -41,4 +40,4 @@ use humhub\widgets\bootstrap\Button;
 
     <?= Button::save()->submit() ?>
     <?php ActiveForm::end(); ?>
-</div>
+<?php ContentCard::end() ?>

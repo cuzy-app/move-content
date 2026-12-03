@@ -12,7 +12,7 @@ namespace humhub\modules\moveContent;
 use humhub\helpers\ControllerHelper;
 use humhub\modules\admin\permissions\ManageUsers;
 use humhub\modules\admin\widgets\UserMenu;
-use humhub\modules\ui\menu\MenuLink;
+use humhub\widgets\menu\MenuLink;
 use Throwable;
 use Yii;
 use yii\base\Event;
