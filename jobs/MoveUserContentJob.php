@@ -25,6 +25,7 @@ use humhub\modules\ecommerce\models\purchasables\PrivateContent;
 use humhub\modules\ecommerce\models\Stripe;
 use humhub\modules\ecommerce\models\Subscription;
 use humhub\modules\ecommerce\models\Transaction;
+use humhub\modules\ecommerce\models\Shop;
 use humhub\modules\ecommerce\models\Vendor;
 use humhub\modules\eventsManager\models\EventSpeaker;
 use humhub\modules\helloasso\models\HelloassoForm;
@@ -110,6 +111,7 @@ class MoveUserContentJob extends LongRunningActiveJob
         Stripe::class,
         Subscription::class,
         Transaction::class,
+        Shop::class, // eCommerce 4.0: the storefronts (the vendors are their legal entities)
         Vendor::class,
         HelloassoForm::class,
         HelloassoItem::class,
