@@ -1,7 +1,7 @@
 Changelog
 =========
 
-3.0.0 (Unreleased)
+2.5.0 (Unreleased)
 ------------------
 - Enh: Compatibility with HumHub 1.20 (content cards in the administration, Tabler module icon); HumHub 1.19 is no longer supported (use the 2.x versions)
 - Enh: Moving the content of a user also moves the author of their helpdesk ticket replies
