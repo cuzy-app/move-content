@@ -9,6 +9,7 @@
 
 namespace humhub\modules\moveContent\tests\codeception\unit;
 
+use humhub\modules\admin\permissions\ManageSpaces;
 use humhub\modules\admin\permissions\ManageUsers;
 use humhub\modules\content\models\Content;
 use humhub\modules\moveContent\models\MoveSpaceContentModel;
@@ -124,6 +125,19 @@ class MoveModelsTest extends HumHubDbTestCase
         $model = new MoveUserContentModel(['sourceUserGuid' => [static::reloadUser('Admin')->guid], 'targetUserGuid' => [static::reloadUser('User2')->guid]]);
         $this->assertFalse($model->validate());
         $this->assertTrue($model->hasErrors('sourceUserGuid'));
+    }
+
+    public function testUserContentModelDoesNotAllowUsersWithMoreAdminPermissions(): void
+    {
+        // User1 (group "Users") can manage users; User2's group "Moderators" can also manage spaces
+        static::setGroupPermission(2, new ManageUsers());
+        static::setGroupPermission(3, new ManageSpaces());
+        $this->becomeUser('User1');
+
+        $model = new MoveUserContentModel(['sourceUserGuid' => [static::reloadUser('User2')->guid], 'targetUserGuid' => [static::reloadUser('User3')->guid]]);
+        $this->assertFalse($model->validate());
+        $this->assertTrue($model->hasErrors('sourceUserGuid'));
+        $this->assertFalse($model->hasErrors('targetUserGuid'), 'User3 has no admin permission');
     }
 
     public function testUserContentModelSaveMovesContent(): void

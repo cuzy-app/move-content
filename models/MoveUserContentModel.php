@@ -60,7 +60,9 @@ class MoveUserContentModel extends Model
     {
         $guid = is_array($this->$attribute) ? reset($this->$attribute) : $this->$attribute;
         $user = User::findOne(['guid' => $guid]);
-        if ($user === null || ($user->isSystemAdmin() && !Yii::$app->user->isAdmin())) {
+        // Only users whose admin permissions the current user holds (system admins included)
+        $identity = Yii::$app->user->getIdentity();
+        if ($user === null || $identity === null || !$identity->holdsAdminPermissionsOf($user)) {
             $this->addError($attribute, Yii::t('MoveContentModule.base', 'Invalid user'));
         }
     }
