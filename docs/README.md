@@ -17,10 +17,18 @@ Use cases:
 
 - Go to `Administration` -> `Users` or `Space` -> `Move content`
 
+### Moving a User's content
+
+The content the source user created (posts, comments, likes, reactions, files, poll answers, and the records of
+other modules such as helpdesk replies, eCommerce shops and orders) gets the target user as author. Optionally,
+the content of the source user's profile is moved to the target user's profile.
+
+Administrators with the permission to manage users can only move the content of users whose admin rights they also hold.
+
 ### Moving a Space
 
 When moving a Space into another, choose what to move (at least one option is required):
-- **Move the Space content**: all content (with comments, likes and files) and topics are moved to the target Space. Modules needed by this content are enabled on the target Space. Topics with the same name are merged, and wiki pages having the same title as an existing one are renamed.
+- **Move the Space content**: all content (with comments, likes and files) and topics are moved to the target Space. Modules needed by this content are enabled on the target Space (content of a module that cannot be enabled there stays in the source Space). Topics with the same name are merged, and wiki pages having the same title as an existing one are renamed.
 - **Move the Space members**: all members except the owner are removed from the source Space, and those missing from the target Space are added with the same role.
 
 If the content is moved without the members, data such as calendar event participations or task assignments may be deleted.

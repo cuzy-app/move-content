@@ -3,15 +3,16 @@ Changelog
 
 2.5.0 (Unreleased)
 ------------------
-- Enh: Compatibility with HumHub 1.20 (content cards in the administration, Tabler module icon); HumHub 1.19 is no longer supported (use the 2.x versions)
-- Enh: Moving the content of a user also moves the author of their helpdesk ticket replies
-- Enh: Moving the content of a user also moves the shops they created (eCommerce 4.0)
-- Fix: Reviewed French, German, Spanish, Portuguese, Brazilian Portuguese, Italian and Dutch translations (wrong meanings, HumHub terminology, consistent wording and form of address); Traditional Chinese is now actually in Traditional Chinese and Norwegian Nynorsk in Nynorsk (they were copies of Simplified Chinese and Bokmål)
-- Enh: Transferring a user's files and records (comments, likes, orders, …) to another user runs one update per table, instead of loading every file of the platform and updating the records one by one
-- Fix: Transferring a user's content failed with "Unknown column 'created_by'" when the SMS Verify module is installed (its verification table has no author column)
-- Fix: Transferring a user's records failed when the target user had already liked or reacted to the same content or comment as the source user; the source user's duplicate like or reaction is now removed instead
-- Enh: Automated code refactoring for HumHub 1.18 using Rector
-- Chg: Delegated administrators only move the content of users whose admin rights they hold (humhub/humhub#8996)
+- Chg: Requires HumHub 1.20
+- Enh: Restyled for HumHub 1.20
+- Enh: Moving a user's content also moves their helpdesk replies and their shops (eCommerce 4.0)
+- Enh: Moving a user's files and records (comments, likes, orders, …) is much faster on large platforms
+- Chg: Delegated administrators can only move the content of users whose admin rights they also hold
+- Fix: Moving a user's content failed when the SMS Verify module is installed
+- Fix: Moving a user's records failed when the target user had liked or reacted to the same item
+- Fix: Moving a space's content also moved content whose module could not be enabled in the target space
+- Fix: The "Move content" tab of the space administration is shown to the users allowed to manage spaces
+- Fix: Reviewed translations; Traditional Chinese and Norwegian Nynorsk were copies of other languages
 
 2.4.1 (October 27, 2026)
 -----------------------

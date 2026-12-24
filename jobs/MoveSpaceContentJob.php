@@ -99,6 +99,7 @@ class MoveSpaceContentJob extends LongRunningActiveJob
 
         // Get all movable content
         $moduleIds = [];
+        $failedModuleIds = []; // Modules that could not be enabled on the target space: their content stays in the source space
         $contentQuery = Content::find()->where(['contentcontainer_id' => $sourceSpace->contentcontainer_id]);
         /** @var Content $content */
         foreach ($contentQuery->each(500) as $content) {
@@ -124,18 +125,21 @@ class MoveSpaceContentJob extends LongRunningActiveJob
             $moduleId = $model->getModuleId();
             if ($moduleId && !in_array($moduleId, $moduleIds, true)) {
                 $moduleIds[] = $moduleId;
-                $errorMsg = 'Could not enable module ID ' . $moduleId . ' on the target space "' . $sourceSpace->displayName . '"';
+                $errorMsg = 'Could not enable module ID ' . $moduleId . ' on the target space "' . $targetSpace->displayName . '"';
                 try {
                     if (
                         !$targetSpace->moduleManager->isEnabled($moduleId)
                         && !$targetSpace->moduleManager->enable($moduleId)
                     ) {
                         $this->errors[] = $errorMsg;
-                        continue;
+                        $failedModuleIds[] = $moduleId;
                     }
                 } catch (Exception $e) {
                     $this->errors[] = $errorMsg . ': ' . $e->getMessage();
                 }
+            }
+            if (in_array($moduleId, $failedModuleIds, true)) {
+                continue;
             }
 
             // Rename Wiki pages having the same title as the one of the target space

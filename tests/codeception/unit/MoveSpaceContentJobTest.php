@@ -14,6 +14,7 @@ use humhub\modules\content\models\Content;
 use humhub\modules\like\models\Like;
 use humhub\modules\moveContent\jobs\MoveSpaceContentJob;
 use humhub\modules\moveContent\tests\codeception\_support\MoveContentTestTrait;
+use humhub\modules\moveContent\tests\codeception\_support\PostOfUnavailableModule;
 use humhub\modules\post\models\Post;
 use humhub\modules\space\models\Space;
 use humhub\modules\topic\models\Topic;
@@ -232,6 +233,29 @@ class MoveSpaceContentJobTest extends HumHubDbTestCase
 
         $this->assertSame($notificationCount, static::notificationCount(), 'No notification created');
         $this->assertSame($sentEmails, $this->sentEmails(), 'No email sent');
+    }
+
+    public function testContentOfAModuleThatCannotBeEnabledStaysInTheSourceSpace(): void
+    {
+        $source = static::reloadSpace(self::SOURCE_SPACE_ID);
+        $kept = [
+            static::createPost('User1', $source, 'First post of the unavailable module'),
+            static::createPost('User2', $source, 'Second post of the unavailable module'),
+        ];
+        foreach ($kept as $post) {
+            Content::updateAll(['object_model' => PostOfUnavailableModule::class], ['id' => $post->content->id]);
+        }
+        $moved = static::createPost('User1', $source, 'Post of an available module');
+
+        $this->runJob(true, false);
+
+        foreach ($kept as $post) {
+            $this->assertSame($source->contentcontainer_id, Content::findOne($post->content->id)->contentcontainer_id, $post->message);
+        }
+        $this->assertSame(
+            static::reloadSpace(self::TARGET_SPACE_ID)->contentcontainer_id,
+            Content::findOne($moved->content->id)->contentcontainer_id,
+        );
     }
 
     public function testNothingHappensWithUnknownSpace(): void

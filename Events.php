@@ -10,7 +10,9 @@
 namespace humhub\modules\moveContent;
 
 use humhub\helpers\ControllerHelper;
+use humhub\modules\admin\permissions\ManageSpaces;
 use humhub\modules\admin\permissions\ManageUsers;
+use humhub\modules\admin\widgets\SpaceMenu;
 use humhub\modules\admin\widgets\UserMenu;
 use humhub\widgets\menu\MenuLink;
 use Throwable;
@@ -56,10 +58,11 @@ class Events
      */
     public static function onAdminSpaceMenuInit($event)
     {
-        /** @var UserMenu $menu */
+        /** @var SpaceMenu $menu */
         $menu = $event->sender;
 
-        if (Yii::$app->user->can(ManageUsers::class)) {
+        // Same permission as the SpaceController
+        if (Yii::$app->user->can(ManageSpaces::class)) {
             $menu->addEntry(new MenuLink([
                 'label' => Yii::t('MoveContentModule.base', 'Move content'),
                 'url' => ['/move-content/space/content'],
